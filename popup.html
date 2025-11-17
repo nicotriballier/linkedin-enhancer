@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LinkedIn Content Filter</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <div class="header">
+      <h1>LinkedIn Content Filter</h1>
+      <div class="toggle-container">
+        <label class="toggle-switch">
+          <input type="checkbox" id="masterToggle" checked>
+          <span class="slider"></span>
+        </label>
+        <span class="toggle-label">Enabled</span>
+      </div>
+    </div>
+
+    <!-- Tab Navigation -->
+    <div class="tab-nav">
+      <button class="tab-btn active" data-tab="processed-posts">
+        Filtered Posts (<span id="processedCount">0</span>)
+      </button>
+      <button class="tab-btn" data-tab="settings">Settings</button>
+    </div>
+
+    <!-- Processed Posts Tab -->
+    <div class="tab-content active" id="processed-posts">
+      <div class="tab-header">
+        <button id="clearList" class="clear-btn">Clear List</button>
+      </div>
+
+      <div class="posts-container">
+        <div id="processedPostsList" class="posts-list">
+          <div class="no-posts">
+            <p>No posts processed yet</p>
+            <small>Filtered posts will appear here</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings Tab -->
+    <div class="tab-content" id="settings">
+      <div class="settings-section">
+        <h3>Suggested Posts</h3>
+
+        <div class="setting-item">
+          <label class="setting-label">
+            <input type="checkbox" id="hideSuggested" checked>
+            <span class="checkmark"></span>
+            Hide Suggested Posts
+          </label>
+          <small>Completely hide posts suggested by LinkedIn's algorithm</small>
+        </div>
+
+        <div class="setting-item">
+          <label class="setting-label">
+            <input type="checkbox" id="highlightSuggested">
+            <span class="checkmark"></span>
+            Add Red Background to Suggested Posts
+          </label>
+          <small>Show suggested posts with red background highlighting</small>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <h3>Promoted Posts</h3>
+
+        <div class="setting-item">
+          <label class="setting-label">
+            <input type="checkbox" id="hidePromoted" checked>
+            <span class="checkmark"></span>
+            Hide Promoted Posts
+          </label>
+          <small>Completely hide sponsored content and advertisements</small>
+        </div>
+
+        <div class="setting-item">
+          <label class="setting-label">
+            <input type="checkbox" id="highlightPromoted">
+            <span class="checkmark"></span>
+            Add Red Background to Promoted Posts
+          </label>
+          <small>Show promoted posts with red background highlighting</small>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <h3>About</h3>
+        <p class="about-text">
+          This extension helps you focus on content from your actual LinkedIn network by filtering out algorithmic suggestions and promotional content.
+        </p>
+        <div class="version">Version 1.0.0</div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <small>Refresh LinkedIn page after changing settings</small>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

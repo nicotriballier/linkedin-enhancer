@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Icon Generator</title>
+</head>
+<body>
+    <canvas id="canvas" style="border: 1px solid #ccc;"></canvas>
+    <div>
+        <button onclick="generateIcons()">Generate Icons</button>
+        <div id="downloads"></div>
+    </div>
+
+    <script>
+        function createIcon(size) {
+            const canvas = document.getElementById('canvas');
+            const ctx = canvas.getContext('2d');
+            
+            canvas.width = size;
+            canvas.height = size;
+            
+            // Clear canvas
+            ctx.clearRect(0, 0, size, size);
+            
+            // Background circle
+            ctx.fillStyle = '#0a66c2'; // LinkedIn blue
+            ctx.beginPath();
+            ctx.arc(size/2, size/2, size/2 - 2, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            // Filter icon (simplified eye with slash)
+            ctx.strokeStyle = 'white';
+            ctx.fillStyle = 'white';
+            ctx.lineWidth = Math.max(2, size/16);
+            
+            // Eye shape
+            const centerX = size/2;
+            const centerY = size/2;
+            const eyeWidth = size * 0.4;
+            const eyeHeight = size * 0.25;
+            
+            ctx.beginPath();
+            ctx.ellipse(centerX, centerY, eyeWidth/2, eyeHeight/2, 0, 0, 2 * Math.PI);
+            ctx.stroke();
+            
+            // Eye center
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, size * 0.08, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            // Slash through eye
+            ctx.beginPath();
+            ctx.moveTo(centerX - eyeWidth/2, centerY + eyeHeight/2);
+            ctx.lineTo(centerX + eyeWidth/2, centerY - eyeHeight/2);
+            ctx.stroke();
+            
+            return canvas.toDataURL('image/png');
+        }
+        
+        function downloadIcon(dataUrl, filename) {
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = dataUrl;
+            link.textContent = `Download ${filename}`;
+            link.style.display = 'block';
+            link.style.margin = '5px 0';
+            document.getElementById('downloads').appendChild(link);
+        }
+        
+        function generateIcons() {
+            const sizes = [16, 32, 48, 128];
+            document.getElementById('downloads').innerHTML = '';
+            
+            sizes.forEach(size => {
+                const dataUrl = createIcon(size);
+                downloadIcon(dataUrl, `icon${size}.png`);
+            });
+        }
+        
+        // Generate icons on load
+        window.onload = generateIcons;
+    </script>
+</body>
+</html>

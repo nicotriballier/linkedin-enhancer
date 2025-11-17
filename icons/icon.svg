@@ -1,0 +1,17 @@
+<svg width="128" height="128" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle -->
+  <circle cx="64" cy="64" r="62" fill="#0a66c2" stroke="#ffffff" stroke-width="4"/>
+  
+  <!-- Filter/Eye icon with slash -->
+  <g stroke="#ffffff" stroke-width="4" fill="none">
+    <!-- Eye outline -->
+    <ellipse cx="64" cy="64" rx="25" ry="15"/>
+    <!-- Eye center -->
+    <circle cx="64" cy="64" r="6" fill="#ffffff"/>
+    <!-- Slash through eye -->
+    <line x1="44" y1="79" x2="84" y2="49" stroke-width="5"/>
+  </g>
+  
+  <!-- Small "LI" text to indicate LinkedIn -->
+  <text x="64" y="100" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="12" font-weight="bold">FILTER</text>
+</svg>
